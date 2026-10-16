@@ -45,6 +45,12 @@ Open `train/out/<name>/samples/` at each step:
 - Right: the brand's colours, type and spacing on components it never saw, with readable text.
 - Too far: it copies real pages, draws the same layout whatever the prompt, or the text goes soft and pages turn sparse. Use an earlier checkpoint. In the first real run (90 pictures on Z-Image), step 250 was best, and from step 500 the samples had collapsed into blurred, near-empty layouts.
 
+When ComfyUI is running on Windows and has the old LoRA loaded, it holds the file open, so `pick --to` cannot replace it. It writes a copy named after the step instead (`acme-brand-s250.safetensors`) and points `brand.json` at it, so `gen --lora brand` uses the new one.
+
+## Training again
+
+ai-toolkit continues from the newest checkpoint in `train/out/<name>/`. So when a LoRA is trained again with `--run`, `bw.py` first moves that folder to `train/out/<name>-run-<date>`, and the new run starts at step 0. Add `--resume` to carry on the old run instead, for example after a crash.
+
 ## Generating with the LoRA
 
 ComfyUI needs the files for the graph:
