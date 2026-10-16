@@ -22,8 +22,11 @@ BW render KIT\out\plan.html --selector .bw-card --scale 2
 Rules:
 
 - Use the site's own variables first, then `--bw-*`, then the recipe classes. Hard-code a value only when `brand.css` has nothing.
+- Use the names `brand.css` really has: `--bw-background`, `--bw-text`, `--bw-primary`, `--bw-font`, `--bw-palette-c01`, `--bw-size-s1`, `--bw-space-x1`, `--bw-shadow-s1` and so on, plus `--bw-radius-r1` and `--bw-font-mono` when the site has rounded corners or a monospace font. List them with `grep -o -- "--[a-z0-9-]*" brand.css | sort -u`.
+- Write `var(--name)` without a fallback value. A fallback hides a wrong name: the colour looks right, but the mock-up no longer follows `brand.css`.
+- Check the `.bw-button-primary` line before using it. If `tokens` said no primary button was captured, capture a page that has one.
 - Use real copy, never customer data.
-- The fonts load from the site's own URLs. Offline or behind a login, the fallback stack is used.
+- The fonts load from the site's own URLs, in a browser with no login. When one fails (behind a login, offline, or no CORS header for pages opened from disk), `render` prints `warning: font X did not load` and the picture uses a fallback font. Get the font files, put them in the kit, point `@font-face` at them and render again.
 
 ## gen
 

@@ -36,4 +36,6 @@ Names and free text cannot be detected. Capture staging or a test account, or hi
 - `brand.css`: see [Routes](Routes#code-route).
 - `tokens.md`: a table to show people. `palette.png`: the palette as swatches.
 
+The primary button recipe (`.bw-button-primary`) comes from the most common button with a coloured fill. Index and browse pages rarely have the main call to action, so list a form, start or sign-up page among the capture URLs. When none was captured, `tokens` says so and leaves the recipe out. Unstyled browser-default buttons never count.
+
 For deeper token work, dembrandt (MIT, `npx dembrandt URL --dtcg`) is a well-kept alternative.
