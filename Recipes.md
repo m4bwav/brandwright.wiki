@@ -22,7 +22,7 @@ BW prep KIT
 BW caption KIT
 BW review KIT                                   # prune and fix captions
 BW train KIT --lora brand --run                 # watch with BW status KIT
-BW pick KIT --lora brand --step 1500 --to <ComfyUI>\models\loras
+BW pick KIT --lora brand --step 300 --to <ComfyUI>\models\loras
 BW train KIT --lora careers --run               # residual on Z-Image
 BW pick KIT --lora careers --to <ComfyUI>\models\loras
 BW sweep KIT "desktop web page screenshot, a job detail page with an \"Apply now\" button" --a brand --b careers

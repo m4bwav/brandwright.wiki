@@ -24,7 +24,7 @@ Two have revenue limits: FLUX 3 klein (under US$5M) and Krea 2 (under US$1M).
 ```
 BW train KIT --lora brand --run
 BW status KIT
-BW pick KIT --lora brand --step 1500 --to <ComfyUI>\models\loras
+BW pick KIT --lora brand --step 300 --to <ComfyUI>\models\loras
 BW train KIT --lora portal --run           # residual on Z-Image, continue elsewhere; --mode to choose
 ```
 
@@ -32,8 +32,8 @@ Defaults:
 
 - rank 32 and lr 1e-4;
 - buckets 768 and 1024;
-- 40 steps a picture, between 1,200 and 3,000;
-- a checkpoint and samples every 250 steps.
+- about 5 passes over the pictures (5 steps a picture, between 400 and 1,500);
+- a checkpoint and samples every 100 steps.
 
 The samples use held-out prompts (pricing table, settings page, modal, toast). The capture rarely holds those kinds, so the samples show what the LoRA generalises. The first run downloads the base model; Z-Image is about 20 GB.
 
@@ -43,7 +43,7 @@ Open `train/out/<name>/samples/` at each step:
 
 - Too weak: generic UI and wrong colours. Keep training.
 - Right: the brand's colours, type and spacing on components it never saw, with readable text.
-- Too far: it copies real pages, draws the same layout whatever the prompt, or breaks text. Use an earlier checkpoint.
+- Too far: it copies real pages, draws the same layout whatever the prompt, or the text goes soft and pages turn sparse. Use an earlier checkpoint. In the first real run (90 pictures on Z-Image), step 250 was best, and from step 500 the samples had collapsed into blurred, near-empty layouts.
 
 ## Generating with the LoRA
 

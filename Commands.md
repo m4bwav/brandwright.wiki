@@ -177,7 +177,7 @@ options:
 usage: bw.py train [-h] [--lora LORA] [--model {klein4b,qwen_image,zimage,zimage_turbo}]
                    [--mode {residual,continue,stack}] [--brand-lora BRAND_LORA] [--steps STEPS]
                    [--rank RANK] [--lr LR] [--res RES [RES ...]] [--save-every SAVE_EVERY]
-                   [--samples SAMPLES] [--toolkit TOOLKIT] [--run]
+                   [--samples SAMPLES] [--toolkit TOOLKIT] [--run] [--wait]
                    kit
 
 positional arguments:
@@ -195,14 +195,16 @@ options:
   --brand-lora BRAND_LORA
                         brand LoRA file for residual or continue (default:
                         loras/brand-<model>.safetensors)
-  --steps STEPS         default: 40 per picture, 1,200 to 3,000
+  --steps STEPS         default: 5 per picture, 400 to 1,500 (style LoRAs peak early)
   --rank RANK
   --lr LR
   --res RES [RES ...]
   --save-every SAVE_EVERY
+                        checkpoint and samples every N steps
   --samples SAMPLES
   --toolkit TOOLKIT     ostris ai-toolkit folder (or BRANDWRIGHT_AI_TOOLKIT)
   --run                 start training now, detached; log in train/<name>.log
+  --wait                with --run: block until training ends (for job queues)
 ```
 
 ### status
