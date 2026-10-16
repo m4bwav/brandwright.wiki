@@ -33,7 +33,8 @@ Defaults:
 - rank 32 and lr 1e-4;
 - buckets 768 and 1024;
 - about 5 passes over the pictures (5 steps a picture, between 400 and 1,500);
-- a checkpoint and samples every 100 steps.
+- a checkpoint every 100 steps;
+- samples: 4 prompts at every checkpoint for the brand LoRA; 2 prompts every 200 steps, with no step-0 sample, for a residual site LoRA (`--samples`, `--sample-every`; `--samples 0` turns them off). Unreleased: 0.1.1 samples every LoRA like the brand LoRA.
 
 The samples use held-out prompts (pricing table, settings page, modal, toast). The capture rarely holds those kinds, so the samples show what the LoRA generalises. The first run downloads the base model; Z-Image is about 20 GB.
 
@@ -47,7 +48,7 @@ Open `train/out/<name>/samples/` at each step:
 
 When ComfyUI is running on Windows and has the old LoRA loaded, it holds the file open, so `pick --to` cannot replace it. It writes a copy named after the step instead (`acme-brand-s250.safetensors`) and points `brand.json` at it, so `gen --lora brand` uses the new one.
 
-For a site LoRA in residual mode, the trainer draws its samples without the brand LoRA, so they look weaker than the real result. Copy the site checkpoints into ComfyUI under their own names and compare them with `gen` or `sweep` on brand + site instead. Each set of 4 samples takes about 8 minutes on a 16 GB card, so `--samples 2` saves real time on residual runs.
+For a site LoRA in residual mode, the trainer draws its samples without the brand LoRA, so they look weaker than the real result. Copy the site checkpoints into ComfyUI under their own names and compare them with `gen` or `sweep` on brand + site instead. A sample takes about 2 minutes on a 16 GB card. In the second test run, 5 sets of 4 took 40 of the site LoRA's 121 minutes, which is why residual runs now sample less.
 
 ## Training again
 

@@ -25,4 +25,4 @@ It is an agent plugin, with four skills for Claude Code and other agents that re
 - [FAQ](FAQ).
 - [Development](Development): tests, budget, releases.
 
-Version 0.1.0, released 2026-10-16 ([release notes](https://github.com/m4bwav/brandwright/releases/tag/v0.1.0)). Source: [m4bwav/brandwright](https://github.com/m4bwav/brandwright).
+Version 0.1.1, released 2026-10-16 ([release notes](https://github.com/m4bwav/brandwright/releases/tag/v0.1.1)). Source: [m4bwav/brandwright](https://github.com/m4bwav/brandwright).
