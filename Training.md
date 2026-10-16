@@ -1,0 +1,70 @@
+# Training
+
+brandwright writes plain ostris ai-toolkit JSON configs and can start them. The same file runs by hand with `python run.py config.json` from the ai-toolkit folder.
+
+## Base models (checked 2026-10-15)
+
+| `--model` | Licence | Min VRAM | Notes |
+|---|---|---|---|
+| `zimage` (default) | Apache-2.0 | 16 GB | strong text, any aspect 512-2048, residual site LoRAs |
+| `qwen_image` (2512) | Apache-2.0 | 24 GB | best open text and layout; 3-bit with an accuracy recovery adapter |
+| `klein4b` (FLUX.2 klein base 4B) | Apache-2.0 | 12 GB | fastest, weaker text |
+| `zimage_turbo` | Apache-2.0 | 16 GB | trains with ostris's turbo adapter, generates in 9 steps; no residual mode |
+
+Not for company work:
+
+- Qwen-Image-2.1: research licence.
+- FLUX.2 dev, klein 9B and FLUX.1 dev: non-commercial.
+- Ideogram 4: non-commercial.
+
+Two have revenue limits: FLUX 3 klein (under US$5M) and Krea 2 (under US$1M).
+
+## Brand first, then each site
+
+```
+BW train KIT --lora brand --run
+BW status KIT
+BW pick KIT --lora brand --step 1500 --to <ComfyUI>\models\loras
+BW train KIT --lora portal --run           # residual on Z-Image, continue elsewhere; --mode to choose
+```
+
+Defaults:
+
+- rank 32 and lr 1e-4;
+- buckets 768 and 1024;
+- 40 steps a picture, between 1,200 and 3,000;
+- a checkpoint and samples every 250 steps.
+
+The samples use held-out prompts (pricing table, settings page, modal, toast). The capture rarely holds those kinds, so the samples show what the LoRA generalises. The first run downloads the base model; Z-Image is about 20 GB.
+
+## Picking the checkpoint
+
+Open `train/out/<name>/samples/` at each step:
+
+- Too weak: generic UI and wrong colours. Keep training.
+- Right: the brand's colours, type and spacing on components it never saw, with readable text.
+- Too far: it copies real pages, draws the same layout whatever the prompt, or breaks text. Use an earlier checkpoint.
+
+## Generating with the LoRA
+
+ComfyUI needs the files for the graph:
+
+| Graph | Diffusion model | Text encoder (CLIPLoader type) | VAE |
+|---|---|---|---|
+| `zimage` | `z_image_bf16.safetensors` | `qwen_3_4b.safetensors` (`lumina2`) | `ae.safetensors` |
+| `zimage_turbo` | `z_image_turbo_bf16.safetensors` | `qwen_3_4b.safetensors` (`lumina2`) | `ae.safetensors` |
+| `klein4b`, `klein4b_base` | `flux-2-klein-4b.safetensors`, `flux-2-klein-base-4b.safetensors` | `qwen_3_4b.safetensors` (`flux2`) | `flux2-vae.safetensors` |
+| `qwen_image` | `qwen_image_2512_fp8_e4m3fn.safetensors` | `qwen_2.5_vl_7b_fp8_scaled.safetensors` (`qwen_image`) | `qwen_image_vae.safetensors` |
+
+Different file names: set them in `brand.json` under `comfy_models` ([Kit layout](Kit-Layout)).
+
+## Troubleshooting
+
+- Blackwell (RTX 50xx) needs PyTorch 2.7 or later built for CUDA 12.8 or later. ai-toolkit's cu130 wheels need driver 580 or later. "no kernel image is available" means an older wheel.
+- Out of memory: use `--res 768` or `--res 512 768`, keep the rank at 32 or lower, and make sure ComfyUI or another job is not holding the GPU.
+- The log is not moving: the first run downloads the model and caches latents and text embeddings. `BW status` prints the last log line.
+- No GPU here: write the config without `--run` and run it on a training machine, or on a private GPU in your company's cloud.
+
+## Other trainers
+
+musubi-tuner, OneTrainer, SimpleTuner and diffusion-pipe all read the same dataset folders (a PNG plus a same-name `.txt`). musubi's `--base_weights` gives the same differential training as residual mode.
