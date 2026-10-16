@@ -47,6 +47,8 @@ Open `train/out/<name>/samples/` at each step:
 
 When ComfyUI is running on Windows and has the old LoRA loaded, it holds the file open, so `pick --to` cannot replace it. It writes a copy named after the step instead (`acme-brand-s250.safetensors`) and points `brand.json` at it, so `gen --lora brand` uses the new one.
 
+For a site LoRA in residual mode, the trainer draws its samples without the brand LoRA, so they look weaker than the real result. Copy the site checkpoints into ComfyUI under their own names and compare them with `gen` or `sweep` on brand + site instead. Each set of 4 samples takes about 8 minutes on a 16 GB card, so `--samples 2` saves real time on residual runs.
+
 ## Training again
 
 ai-toolkit continues from the newest checkpoint in `train/out/<name>/`. So when a LoRA is trained again with `--run`, `bw.py` first moves that folder to `train/out/<name>-run-<date>`, and the new run starts at step 0. Add `--resume` to carry on the old run instead, for example after a crash.

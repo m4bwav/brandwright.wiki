@@ -36,6 +36,7 @@ BW gen KIT "isolated modal dialog UI component asking \"Cancel this order?\" wit
 
 - Trigger words are added for the LoRAs loaded. `--raw` sends the prompt as written.
 - `--graph` picks the model graph; the default is the kit's training model. `--steps`, `--cfg` and `--seed` adjust the sampling.
+- On a 16 GB card, Z-Image LoRAs on the base `zimage` graph take about 80 s a picture and show the brand clearly. `--graph zimage_turbo` takes about 13 s but shows a base-trained LoRA only weakly. Use Turbo for layout drafts and the base graph for anything meant to look on brand. In the GOV.UK test, brand 1.0 + site 1.0 was the cleanest pair.
 - Outputs go to `KIT/out/<time>-<slug>/`, with `mockup.json` holding the prompt, LoRAs, weights, seed and steps.
 
 ## sweep
