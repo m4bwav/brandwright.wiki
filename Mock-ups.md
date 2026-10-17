@@ -68,6 +68,8 @@ Write the view, what it is, the parts in order, and the exact strings in double 
 
 Keep labels to one to three words. Write long copy as "a short paragraph of body text", or use the code route.
 
+For a page with a header, say what the header shows: `the header shows the name "Fishing Service"`. Without it the model invents a site name or writes the trigger word there. In testing, the named text came out right in 4 of 4 pictures with the brand LoRA and 1 of 2 with brand and site LoRAs together; the logo mark beside it is still invented.
+
 ## score and sheet
 
 `BW score KIT out\<dir>` gives each picture:

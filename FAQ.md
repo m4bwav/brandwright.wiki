@@ -28,6 +28,10 @@ On a 16 GB RTX 5060 Ti, Z-Image takes about 7 s a step at 1024 px, rank 32. So 1
 
 That is normal for small text. Use short labels in double quotes and bigger component sizes, or build the final with the code route.
 
+## The header shows a made-up name or the trigger word
+
+Name the header text in the prompt, in quotes: `the header shows the name "Fishing Service"`. A trigger that is not a real word does not help. It was tested, and the model printed it in the page more often.
+
 ## Can I share the trained LoRA?
 
 Not outside the company. It reproduces the brand's trademarks.
