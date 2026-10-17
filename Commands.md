@@ -1,6 +1,6 @@
 # Commands
 
-Every command of `bw.py` 0.1.1 and the unreleased changes on `main` with its options, copied from `--help`. `BW` means `python skills/brandwright/scripts/bw.py`. Exit code 0 is success; a problem the CLI can explain exits with its message.
+Every command of `bw.py` 0.1.2 with its options, copied from `--help`. `BW` means `python skills/brandwright/scripts/bw.py`. Exit code 0 is success; a problem the CLI can explain exits with its message.
 
 - Set up: [doctor](#doctor), [new](#new)
 - Capture: [login](#login), [capture](#capture), [import](#import), [tokens](#tokens)
