@@ -77,3 +77,5 @@ Different file names: set them in `brand.json` under `comfy_models` ([Kit layout
 ## Other trainers
 
 musubi-tuner, OneTrainer, SimpleTuner and diffusion-pipe all read the same dataset folders (a PNG plus a same-name `.txt`). musubi's `--base_weights` gives the same differential training as residual mode.
+
+Since 0.1.3, `bw.py train KIT --lora LORA --for musubi` writes the same job for musubi-tuner: `train/<name>-musubi/dataset.toml` and a `train.sh` with the cache and training commands (set the DiT, VAE and text-encoder paths at its top). Residual site LoRAs use `--base_weights`. `--for onetrainer` writes `config.json` and `concepts.json` for `python scripts/train.py --config-path`. OneTrainer trains by epochs and cannot merge a LoRA during training, so it refuses residual mode; use `--mode continue`. The formats come from musubi-tuner v0.3.6 and OneTrainer's source of 2026-10-11, and neither trainer has run them yet.

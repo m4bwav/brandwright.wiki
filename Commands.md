@@ -1,6 +1,6 @@
 # Commands
 
-Every command of `bw.py` 0.1.2 with its options, copied from `--help`. `BW` means `python skills/brandwright/scripts/bw.py`. Exit code 0 is success; a problem the CLI can explain exits with its message.
+Every command of `bw.py` 0.1.3 and the unreleased changes on `main` with its options, copied from `--help`. `BW` means `python skills/brandwright/scripts/bw.py`. Exit code 0 is success; a problem the CLI can explain exits with its message.
 
 - Set up: [doctor](#doctor), [new](#new)
 - Capture: [login](#login), [capture](#capture), [import](#import), [tokens](#tokens)
@@ -177,8 +177,9 @@ options:
 usage: bw.py train [-h] [--lora LORA] [--model {klein4b,qwen_image,zimage,zimage_turbo}]
                    [--mode {residual,continue,stack}] [--brand-lora BRAND_LORA] [--steps STEPS]
                    [--rank RANK] [--lr LR] [--res RES [RES ...]] [--save-every SAVE_EVERY]
-                   [--samples SAMPLES] [--sample-every SAMPLE_EVERY] [--toolkit TOOLKIT] [--run]
-                   [--wait] [--resume]
+                   [--samples SAMPLES] [--sample-every SAMPLE_EVERY]
+                   [--for {ai-toolkit,musubi,onetrainer}] [--toolkit TOOLKIT] [--run] [--wait]
+                   [--resume]
                    kit
 
 positional arguments:
@@ -207,6 +208,9 @@ options:
   --sample-every SAMPLE_EVERY
                         draw samples every N steps (default: --save-every, or 200 for residual
                         site LoRAs, which also skip the step-0 sample)
+  --for {ai-toolkit,musubi,onetrainer}
+                        write the same job for musubi-tuner (dataset.toml + train.sh) or
+                        OneTrainer (config + concepts)
   --toolkit TOOLKIT     ostris ai-toolkit folder (or BRANDWRIGHT_AI_TOOLKIT)
   --run                 start training now, detached; log in train/<name>.log
   --wait                with --run: block until training ends (for job queues)
