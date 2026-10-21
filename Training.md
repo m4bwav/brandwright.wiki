@@ -34,7 +34,7 @@ Defaults:
 - buckets 768 and 1024;
 - about 5 passes over the pictures (5 steps a picture, between 400 and 1,500);
 - a checkpoint every 100 steps;
-- samples: 4 prompts at every checkpoint for the brand LoRA; 2 prompts every 200 steps, with no step-0 sample, for a residual site LoRA (`--samples`, `--sample-every`; `--samples 0` turns them off). Unreleased: 0.1.1 samples every LoRA like the brand LoRA.
+- samples: 4 prompts at every checkpoint for the brand LoRA; 2 prompts every 200 steps, with no step-0 sample, for a residual site LoRA (`--samples`, `--sample-every`; `--samples 0` turns them off). Before 0.1.2, every LoRA was sampled like the brand LoRA.
 
 The samples use held-out prompts (pricing table, settings page, modal, toast). The capture rarely holds those kinds, so the samples show what the LoRA generalises. The first run downloads the base model; Z-Image is about 20 GB.
 
