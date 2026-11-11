@@ -1,5 +1,3 @@
-# Dataset and captions
-
 ## prep
 
 `BW prep KIT` builds `dataset/brand/` and `dataset/<site>/` from the captures and imports:

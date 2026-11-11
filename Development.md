@@ -1,5 +1,3 @@
-# Development
-
 ## Layout
 
 - `skills/brandwright/scripts/bw.py`: the CLI. It holds kit, tokens, prep, caption, train, score and sheet, and imports:

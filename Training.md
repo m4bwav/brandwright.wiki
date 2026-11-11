@@ -1,5 +1,3 @@
-# Training
-
 brandwright writes plain ostris ai-toolkit JSON configs and can start them. The same file runs by hand with `python run.py config.json` from the ai-toolkit folder.
 
 ## Base models (checked 2026-10-15)

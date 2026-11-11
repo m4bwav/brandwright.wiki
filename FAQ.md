@@ -1,5 +1,3 @@
-# FAQ
-
 ## Can I use this at work?
 
 The plugin is MIT licensed. What decides it is your company's policy on screenshots of its own systems, and the licence of the base model. Z-Image, Qwen-Image-2512 and FLUX.2 klein 4B are Apache-2.0. Everything runs locally unless you choose a hosted GPU or a cloud vision model.

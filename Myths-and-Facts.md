@@ -1,5 +1,3 @@
-# Myths and facts
-
 The usual advice on brand LoRAs, checked against papers, model cards and trainer source on 2026-10-15. The sources are in the repository's [research note](https://github.com/m4bwav/brandwright/blob/main/ai-docs/research/2026-10-15-ui-lora-practice-and-fact-check.md).
 
 | Advice | What holds | What brandwright does |

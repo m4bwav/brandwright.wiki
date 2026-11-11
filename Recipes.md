@@ -1,5 +1,3 @@
-# Recipes
-
 ## A mock-up today, no GPU
 
 ```

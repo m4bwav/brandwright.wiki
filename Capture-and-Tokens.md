@@ -1,5 +1,3 @@
-# Capture and tokens
-
 ## Choosing how pictures get in
 
 | Situation | Command |

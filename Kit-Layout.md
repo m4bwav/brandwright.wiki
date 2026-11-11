@@ -1,5 +1,3 @@
-# Kit layout
-
 One kit per brand, on storage your company approves, outside every repository.
 
 ```

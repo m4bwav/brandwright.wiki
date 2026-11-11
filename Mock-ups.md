@@ -1,5 +1,3 @@
-# Mock-ups
-
 ## Code route
 
 Write an HTML page in the kit that links `brand.css`, and use its variables and recipe classes:
