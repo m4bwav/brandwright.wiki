@@ -26,3 +26,7 @@ It is an agent plugin, with four skills for Claude Code and other agents that re
 - [Development](Development): tests, budget, releases.
 
 Version 0.1.5, released 2026-10-22 ([release notes](https://github.com/m4bwav/brandwright/releases/tag/v0.1.5)). Source: [m4bwav/brandwright](https://github.com/m4bwav/brandwright).
+
+## Works with other plugins
+
+artwright, askwright, tokenwright: see [Works with](Works-with) for what each pairing does.

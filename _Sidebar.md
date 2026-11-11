@@ -10,5 +10,6 @@
 - [Kit layout](Kit-Layout)
 - [Myths and facts](Myths-and-Facts)
 - [Recipes](Recipes)
+- [Works with](Works-with)
 - [FAQ](FAQ)
 - [Development](Development)
