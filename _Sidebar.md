@@ -1,6 +1,11 @@
 **[brandwright](Home)**
 
 - [Getting started](Getting-Started)
+- [Install Python](Install-Python)
+- [Install ComfyUI](Install-ComfyUI)
+- [Install ai-toolkit](Install-AI-Toolkit)
+- [Install Ollama](Install-Ollama)
+- [Troubleshooting](Troubleshooting)
 - [Routes](Routes)
 - [Capture and tokens](Capture-and-Tokens)
 - [Dataset and captions](Dataset-and-Captions)

@@ -1,3 +1,5 @@
+New to this? You need only [Python 3.10 or later](Install-Python) to start; the table under [Install](#install) says what each later part adds, with a setup page for each. Stuck? See [Troubleshooting](Troubleshooting).
+
 ## Install
 
 The plugin, for Claude Code:
@@ -14,12 +16,12 @@ What each part needs:
 
 | Part | Needs |
 |---|---|
-| `new`, `tokens`, `train` (config only), `status`, `pick` | Python 3.10+ |
-| `login`, `capture`, `render` | `python -m pip install playwright`, then `--channel msedge` or `--channel chrome` to use an installed browser, or `python -m playwright install chromium` |
-| `prep`, `score`, `sheet` | `python -m pip install pillow` |
-| `gen`, `sweep`, `ref` | a ComfyUI server with the model files ([Training](Training#generating-with-the-lora)) |
-| `train --run` | ostris ai-toolkit and an NVIDIA GPU |
-| `caption` | Ollama with a vision model (optional) |
+| `new`, `tokens`, `train` (config only), `status`, `pick` | [Python 3.10+](Install-Python) |
+| `login`, `capture`, `render` | [`python -m pip install playwright`](Install-Python#add-the-two-packages), then `--channel msedge` or `--channel chrome` to use an installed browser, or `python -m playwright install chromium` |
+| `prep`, `score`, `sheet` | [`python -m pip install pillow`](Install-Python#add-the-two-packages) |
+| `gen`, `sweep`, `ref` | a [ComfyUI](Install-ComfyUI) server with the model files ([Training](Training#generating-with-the-lora)) |
+| `train --run` | [ostris ai-toolkit](Install-AI-Toolkit) and an NVIDIA GPU |
+| `caption` | [Ollama](Install-Ollama) with a vision model (optional) |
 
 `BW doctor` shows what this machine has.
 
